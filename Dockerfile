@@ -7,7 +7,7 @@
 # whole toolchain, and what runs needs none of it - dist/ is already static and
 # serve.mjs imports nothing outside node:.
 
-FROM node:24-bookworm-slim AS build
+FROM node:26-trixie-slim AS build
 
 WORKDIR /app
 
@@ -32,7 +32,7 @@ RUN npm run build
 RUN grep -q "<h1" dist/index.html && grep -q "<h1" dist/fa/index.html
 
 
-FROM node:24-bookworm-slim
+FROM node:26-trixie-slim
 
 ENV NODE_ENV=production
 
