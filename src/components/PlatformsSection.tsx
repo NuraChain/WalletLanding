@@ -32,17 +32,19 @@ export function PlatformsSection() {
               </div>
             </div>
 
-            {platform.href ? (
+            {platform.href || platform.store ? (
               <div className="flex flex-wrap items-center gap-2">
                 {platform.store ? (
                   <a className="btn btn-ghost" href={platform.store.href} rel="noreferrer">
-                    <PlatformIcon name="googlePlay" width={14} height={14} />
+                    <PlatformIcon name={platform.store.icon} width={14} height={14} />
                     {platform.store.name}
                   </a>
                 ) : null}
-                <a className="btn btn-ghost" href={platform.href} rel="noreferrer">
-                  {t.platforms.downloadFor(platform.os)}
-                </a>
+                {platform.href ? (
+                  <a className="btn btn-ghost" href={platform.href} rel="noreferrer">
+                    {t.platforms.downloadFor(platform.os)}
+                  </a>
+                ) : null}
               </div>
             ) : (
               <p className="font-mono text-xs text-ink-2">{t.platforms.unavailable}</p>

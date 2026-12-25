@@ -70,10 +70,11 @@ export const siteConfig = {
    * build itself - a direct download of that asset from the latest release for
    * the three that exist, or the Chrome Web Store listing for the extension,
    * which is the only way that one is installed - and null where there is no
-   * build yet, which the page says outright instead of linking nowhere. `store` is an app-store listing,
-   * offered first when there is one. `icon` names a mark in
-   * components/PlatformIcon.tsx.
-   * TODO(deploy): macOS and iOS have no build yet; set `href` once they do.
+   * file to download. `store` is an app-store listing, offered first when there
+   * is one, and on its own for iOS. A platform with neither has no build yet,
+   * which the page says outright instead of linking nowhere. `icon` names a mark
+   * in components/PlatformIcon.tsx.
+   * TODO(deploy): macOS has no build yet; set `href` once it does.
    */
   platforms: [
     {
@@ -98,10 +99,21 @@ export const siteConfig = {
       href: download('Nura-Wallet-Android-universal.apk'),
       store: {
         name: 'Google Play',
+        icon: 'googlePlay',
         href: 'https://play.google.com/store/apps/details?id=wallet.nurachain.net',
       },
     },
-    { os: 'iOS', kind: 'mobile', icon: 'apple', href: null, store: null },
+    {
+      os: 'iOS',
+      kind: 'mobile',
+      icon: 'apple',
+      href: null,
+      store: {
+        name: 'App Store',
+        icon: 'apple',
+        href: 'https://apps.apple.com/us/app/nura-wallet/id6816536281',
+      },
+    },
     {
       os: 'Google Chrome',
       kind: 'extension',

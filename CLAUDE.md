@@ -375,8 +375,8 @@ Search the tree for `TODO(content)`, `TODO(design)` and `TODO(deploy)`:
 - `TODO(content)` — in `src/i18n/en.ts`, the "goes to the network" list is
   reasoned from the README rather than read off the implementation. The page
   lists five platforms (Windows, macOS, Linux, Android, iOS) at the owner's
-  request; the latest release ships three (Windows, Linux, Android) and the
-  README names only Windows and Android — reconcile them.
+  request; the latest release ships three (Windows, Linux, Android), iOS is on
+  the App Store, and the README names only Windows and Android — reconcile them.
   The nine translations need a native-speaker pass — the interface copy in
   `src/i18n/` and the nine translated posts under `src/content/blog/` alike.
   `twitterHandle` in `src/site.config.ts` is still null.
@@ -387,9 +387,9 @@ Search the tree for `TODO(content)`, `TODO(design)` and `TODO(deploy)`:
 - `TODO(deploy)` — Windows, Linux and Android download their asset straight
   from `/releases/latest/download/<file>`, so they follow the newest release on
   their own as long as the asset file names don't change; Android also links to
-  Google Play. macOS and iOS have no build, so their `href` in
-  `siteConfig.platforms` is null and the row says so; set it once those builds
-  exist.
+  Google Play. iOS is installed only from the App Store, so it has a `store` and
+  no `href`. macOS has neither in `siteConfig.platforms`, so its row says there
+  is no build; set its `href` once one exists.
 
 Every product claim on the page traces to the Nura Wallet README. Do not add
 security claims beyond it — this is the page people use to decide whether to
