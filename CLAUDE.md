@@ -63,6 +63,9 @@ Rules that follow from this:
   `:lang()` selectors outright.** Anything that must be in the inlined
   first-paint CSS and varies per page has to key off `body[data-script=…]`,
   which is why that attribute exists. Bare `html {}` and `:root {}` are kept.
+- **The full stylesheet does not block the first paint**, so that inlined CSS is
+  all a slow connection sees at first. `vite-react-ssg` still asks for beasties
+  0.1; the `overrides` entry in `package.json` is what gives it the newer one.
 
 ## Languages
 
@@ -264,6 +267,10 @@ Privacy policy, terms of use and support, at `/<slug>/` and `/<lang>/<slug>/`
 - `robots.txt` names the AI crawlers explicitly. `Allow: /` under `*` already
   covers them, but `Google-Extended` and `Applebot-Extended` are AI-training
   opt-outs where being named is what makes the intent unambiguous.
+  - **Cloudflare can overrule it.** With its managed robots.txt on, it puts its
+    own `Disallow` groups for those same crawlers above ours, and its AI bot
+    blocking answers them 403 before the request reaches the server. Both are
+    dashboard settings, so check the live file, not only `dist/robots.txt`.
 - **The web app manifest is per language and generated**, like robots.txt and
   the sitemap: `vite.config.ts` emits `/manifest.webmanifest` and
   `/<lang>/manifest.webmanifest` from the locale list, and `Seo.tsx` links the

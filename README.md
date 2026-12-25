@@ -16,43 +16,43 @@ Prerendering gives search engines and link-preview crawlers meaningful page cont
 
 ## Technology
 
-| Area | Stack |
-| --- | --- |
-| UI | React 19 |
-| Language | TypeScript |
-| Build tool | Vite |
-| CSS | Tailwind CSS v4 |
-| Static rendering | vite-react-ssg |
-| Quality checks | Oxlint, Oxfmt and Playwright |
+| Area             | Stack                        |
+| ---------------- | ---------------------------- |
+| UI               | React 19                     |
+| Language         | TypeScript                   |
+| Build tool       | Vite                         |
+| CSS              | Tailwind CSS v4              |
+| Static rendering | vite-react-ssg               |
+| Quality checks   | Oxlint, Oxfmt and Playwright |
 
 ## Run locally
 
-~~~bash
+```bash
 git clone https://github.com/NuraChain/WalletLanding.git
 cd WalletLanding
 npm ci
 npm run dev
-~~~
+```
 
 Build the prerendered website and preview the result:
 
-~~~bash
+```bash
 npm run build
 npm run preview
-~~~
+```
 
 Useful commands:
 
-| Command | Purpose |
-| --- | --- |
-| npm run dev | Start the Vite development server |
-| npm run build | Type-check and prerender the production website |
-| npm run preview | Preview the Vite build |
-| npm run serve | Serve the built site with the repository's Node.js script |
-| npm run typecheck | Run TypeScript project checks |
-| npm run lint | Run Oxlint |
-| npm run format:check | Verify formatting with Oxfmt |
-| npm run qa:visual | Run responsive visual checks |
+| Command              | Purpose                                                   |
+| -------------------- | --------------------------------------------------------- |
+| npm run dev          | Start the Vite development server                         |
+| npm run build        | Type-check and prerender the production website           |
+| npm run preview      | Preview the Vite build                                    |
+| npm run serve        | Serve the built site with the repository's Node.js script |
+| npm run typecheck    | Run TypeScript project checks                             |
+| npm run lint         | Run Oxlint                                                |
+| npm run format:check | Verify formatting with Oxfmt                              |
+| npm run qa:visual    | Run responsive visual checks                              |
 
 The repository also includes service install, start, stop, restart, status and deploy scripts for its supported server setup.
 
