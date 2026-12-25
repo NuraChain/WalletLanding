@@ -3,8 +3,9 @@
 /*
   Nura Wallet landing - "datasheet for a sealed instrument".
 
-  The palette is the app icon's: blue-black ground, paper-white ink, and the
-  icon's one blue reserved exclusively for the seal boundary. The primary
+  The palette is a blue-black ground, paper-white ink, and one blue reserved
+  exclusively for the seal boundary. It was taken from the app icon before the
+  current one, and deliberately does not follow the new gradient. The primary
   action stays white on purpose so the blue keeps meaning exactly one thing.
 */
 @theme {
@@ -12,12 +13,12 @@
   --font-sans: 'Archivo', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
 
-  /* Page: the icon's black, pulled a step toward blue. */
+  /* Page: black, pulled a step toward blue. */
   --color-paper: #070b12;
   --color-card: #0d131c;
   --color-rule: #1b2431;
 
-  /* Ink: the icon's white. */
+  /* Ink: paper white. */
   --color-ink: #f2f5f9;
   --color-ink-2: #8a97ab;
 
@@ -26,7 +27,7 @@
   --color-slab-hi: #222c3a;
   --color-slab-lo: #090d14;
 
-  /* The seal: the icon's blue. Reserved for the boundary and the sealed state
+  /* The seal: the one blue. Reserved for the boundary and the sealed state
      and nothing else - not even the primary action. `seal-ink` is the same hue
      lifted a little for small text. */
   --color-seal: #22b8f5;
@@ -396,7 +397,7 @@
       box-shadow 160ms ease;
   }
 
-  /* White, like the blades of the icon. Not blue: see the note on the seal. */
+  /* White. Not blue: see the note on the seal. */
   .btn-primary {
     background: var(--color-ink);
     color: var(--color-paper);

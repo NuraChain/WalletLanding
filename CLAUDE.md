@@ -220,15 +220,17 @@ Privacy policy, terms of use and support, at `/<slug>/` and `/<lang>/<slug>/`
   1200x630 and captured. Re-render it if the headline or the platform list
   changes, since it repeats them as text.
 - **The platform icons are rendered too.** `public/favicon.png` (512px, full
-  bleed on the icon's own pure black) is the master; `npm run icons`
+  bleed, opaque) is the master, scaled down from the Wallet repository's
+  `src-tauri/icons/ios/AppIcon-512@2x.png`; `npm run icons`
   (`scripts/icons.mjs`) renders `favicon.ico` (16/32/48), `apple-touch-icon.png`
-  (180), `icon-192.png` and `icon-maskable-512.png` from it, and all of them
-  are checked in. Re-run it when the master changes rather than editing an
-  output. Two framings differ from the master on purpose: the `.ico` is drawn
-  15% larger, because the mark at 70% of a 16px tab is eleven pixels; the
-  maskable one is drawn at 88%, because Android only promises to show a
-  centred circle 80% of the icon wide and the sparkles reach past it. It is
-  padded with `#000`, not `--color-paper`, or the padding shows as a seam.
+  (180), `icon-192.png`, `icon-maskable-512.png` and `mark.png` (the header
+  logo, also on the social card) from it, and all of them are checked in. Re-run
+  it when the master changes rather than editing an output, then re-render
+  `og.png`. The `.ico` and `mark.png` are drawn at 150%, because the mark at 53%
+  of a 16px tab is eight pixels; the maskable one at 115%, which still fits the
+  centred circle, 80% of the icon wide, that is all Android promises to show.
+  Nothing is drawn below 100%: the ground is not a flat colour, so padding it
+  would show as a seam.
 - `src/site.config.ts` holds what is the same in every language: brand name,
   canonical origin, icon, social image, repository, platform list. Title and
   description are per language, in the content files. `Seo.tsx` turns both
@@ -315,13 +317,15 @@ has only `dist/` and `serve.mjs`.
 
 ## Design system
 
-Direction: **a datasheet for a sealed instrument, in the app icon's colours.**
-The icon (`public/favicon.png`) is black, one blue and white. The page is a
-blue-black ground with paper-white ink, and that blue held back for one job —
-not the violet-gradient-and-glass-card crypto default.
+Direction: **a datasheet for a sealed instrument, in black, one blue and white.**
+The page is a blue-black ground with paper-white ink, and that blue held back for
+one job — not the violet-gradient-and-glass-card crypto default. The colours came
+from the previous app icon. The current one (`public/favicon.png`) is a
+cyan-to-blue gradient on navy, and the palette deliberately did not follow it: a
+gradient has no single blue to reserve.
 
 - **Colour.** `--color-paper` (`#070b12`) and `--color-ink` carry the page.
-  `--color-seal` is the icon's blue (`#22b8f5`) and is reserved for exactly one
+  `--color-seal` is the one blue (`#22b8f5`) and is reserved for exactly one
   idea: the boundary your key does not cross. It appears on the hero ring, the
   sealed chip, the "never leaves the device" markers and the divider in the
   boundary section — nowhere else, not even the language menu's current mark.

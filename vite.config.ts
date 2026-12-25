@@ -164,9 +164,8 @@ function sitemapEntries(buildDate: string): SitemapEntry[] {
  *
  * The icons are files in public/, rendered from the master by scripts/icons.mjs.
  * The maskable one is its own entry and its own file: Android crops a maskable
- * icon to its launcher shape, so that file carries the artwork smaller, and
- * declaring the full-bleed ones maskable as well would get their sparkles cut
- * off. Without one, Android shrinks the icon onto a white plate.
+ * icon to its launcher shape, so that file is framed for the crop, and the
+ * others are framed to be shown whole. Without one, Android shrinks the icon onto a white plate.
  */
 function manifest(locale: Locale): string {
   return `${JSON.stringify(

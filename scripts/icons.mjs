@@ -4,10 +4,13 @@
 //
 // A single 512px PNG is the right answer for nobody in particular. A browser
 // asks for /favicon.ico whether or not a page names one; a tab wants 16 or 32
-// pixels, and scaling 512 down to that on the fly is how the ring turns to
+// pixels, and scaling 512 down to that on the fly is how the mark turns to
 // mush; iOS wants 180; Android cuts its launcher shape out of the middle of
 // the icon and, unless it is handed one drawn for that, shrinks the whole
 // thing onto a white plate instead.
+//
+// The master is the wallet's own icon: src-tauri/icons/ios/AppIcon-512@2x.png in
+// the Wallet repository, the one drawn full bleed and opaque, scaled to 512px.
 //
 // The outputs are checked in, like og.png - run this again only when the master
 // changes. It draws with Chromium because Playwright is already here for
@@ -19,45 +22,43 @@ import { chromium } from 'playwright'
 const MASTER = 'public/favicon.png'
 
 /**
- * The master's own ground, which is pure black - not the page's --color-paper.
- * The maskable icon is padded with it, and padding in the page colour would
- * show as a seam around the artwork.
- */
-const GROUND = '#000000'
-
-/**
- * `scale` is the artwork's size relative to the canvas.
+ * `scale` is the artwork's size relative to the canvas. Never below 1: the
+ * master's ground is not one flat colour, so padding it would show as a seam.
  *
- * The maskable one is the only one that is not 1. Android guarantees to show a
- * centred circle 80% of the icon wide and may crop everything outside it. The
- * ring would fit as drawn, but the larger sparkle reaches 223px from the
- * centre of the 512px master and the circle's radius is 205, so the artwork is
- * drawn at 88% - 196px, with a little air left over.
+ * The home screen icons keep the master's framing, which is the app's own. The
+ * maskable one is drawn larger, because Android may crop it to a centred circle
+ * 80% of the icon wide: the mark reaches 165px from the centre of the 512px
+ * master and that circle's radius is 205, so 115% - 190px - still clears it.
+ *
+ * mark.png is the logo beside the name in the site header, at four times the
+ * 24px it is shown at. The mark is only half as wide as the master, which at
+ * that size would leave it thirteen pixels, so it is framed like the tab icon.
  */
 const PNGS = [
   { file: 'public/apple-touch-icon.png', size: 180, scale: 1 },
   { file: 'public/icon-192.png', size: 192, scale: 1 },
-  { file: 'public/icon-maskable-512.png', size: 512, scale: 0.88 },
+  { file: 'public/icon-maskable-512.png', size: 512, scale: 1.15 },
+  { file: 'public/mark.png', size: 96, scale: 1.5 },
 ]
 
 /**
- * The tab sizes, drawn 15% larger than the master's own framing. The mark fills
- * 70% of the master, which suits a home screen; at 16px that leaves the ring
- * eleven pixels to be drawn in. Nothing is cropped by it - the sparkles still
- * land inside the square.
+ * The tab sizes, drawn half as large again as the master's own framing. The mark
+ * fills 53% of the master, which suits a home screen; at 16px that leaves it
+ * eight pixels to be drawn in. Nothing is cropped by it - the card at the top of
+ * the mark still lands inside the square.
  */
-const ICO = { file: 'public/favicon.ico', sizes: [16, 32, 48], scale: 1.15 }
+const ICO = { file: 'public/favicon.ico', sizes: [16, 32, 48], scale: 1.5 }
 
 /**
  * Draws every job in one page and returns the PNGs.
  *
  * The master is halved in steps on the way down rather than resampled once: a
  * single draw from 512 to 16 reads a fraction of the source pixels, and thin
- * strokes like the ring come out broken.
+ * gaps like the one around the clasp come out broken.
  */
 async function render(page, master, targets) {
   const encoded = await page.evaluate(
-    async ({ src, jobs, ground }) => {
+    async ({ src, jobs }) => {
       const image = new Image()
       image.src = src
       await image.decode()
@@ -80,8 +81,6 @@ async function render(page, master, targets) {
         const canvas = document.createElement('canvas')
         canvas.width = canvas.height = size
         const context = canvas.getContext('2d')
-        context.fillStyle = ground
-        context.fillRect(0, 0, size, size)
         context.imageSmoothingQuality = 'high'
         const offset = (size - drawn) / 2
         context.drawImage(source, offset, offset, drawn, drawn)
@@ -89,7 +88,7 @@ async function render(page, master, targets) {
         return canvas.toDataURL('image/png').split(',')[1]
       })
     },
-    { src: `data:image/png;base64,${master.toString('base64')}`, jobs: targets, ground: GROUND },
+    { src: `data:image/png;base64,${master.toString('base64')}`, jobs: targets },
   )
 
   return encoded.map((png) => Buffer.from(png, 'base64'))

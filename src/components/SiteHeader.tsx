@@ -20,13 +20,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-rule bg-paper/85 backdrop-blur-md">
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4 sm:gap-6">
         <a href={home} className="flex items-center gap-2.5">
-          <img
-            src={siteConfig.icon}
-            alt=""
-            width={24}
-            height={24}
-            className="size-6 rounded-full"
-          />
+          <img src={siteConfig.mark} alt="" width={24} height={24} className="size-6 rounded-md" />
           <span className="display text-base tracking-tight whitespace-nowrap sm:text-lg">
             Nura<span className="text-ink-2"> Wallet</span>
           </span>

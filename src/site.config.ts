@@ -41,11 +41,14 @@ export const siteConfig = {
   name: 'Nura Wallet',
 
   /**
-   * The app icon at 512px. The header mark and the JSON-LD logo point here, and
-   * it is the master scripts/icons.mjs renders the per-platform sizes from -
-   * those are named in index.html and in the manifest in vite.config.ts.
+   * The app icon at 512px. The JSON-LD logo and the manifest point here, and it
+   * is the master scripts/icons.mjs renders the per-platform sizes from - those
+   * are named in index.html and in the manifest in vite.config.ts.
    */
   icon: '/favicon.png',
+
+  /** The same icon framed for the 24px it gets in the header. Also rendered. */
+  mark: '/mark.png',
 
   /** 1200x630 social card. Rendered from design/og.html - see CLAUDE.md. */
   ogImage: '/og.png',
