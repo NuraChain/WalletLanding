@@ -124,7 +124,7 @@ export const ru: Content = {
 
   blog: {
     nav: 'Заметки',
-    title: 'Заметки — Nura Wallet',
+    title: 'Заметки о самостоятельном хранении криптовалют — Nura Wallet',
     description:
       'Короткие и понятные объяснения о самостоятельном хранении, seed-фразе, подписи, газе и токенах — от разработчиков Nura Wallet.',
     eyebrow: 'Заметки',

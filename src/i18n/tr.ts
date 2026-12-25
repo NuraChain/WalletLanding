@@ -120,7 +120,7 @@ export const tr: Content = {
 
   blog: {
     nav: 'Notlar',
-    title: 'Notlar — Nura Wallet',
+    title: 'Kendi saklamanız ve kripto cüzdanlar üzerine — Nura Wallet',
     description:
       'Kendi saklamanız, kurtarma ifadesi, imzalama, gas ve tokenler üzerine kısa ve açık anlatımlar — Nura Wallet’ı geliştirenlerden.',
     eyebrow: 'Notlar',

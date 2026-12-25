@@ -11,19 +11,21 @@ function Column({ group, sealed }: { group: Group; sealed: boolean }) {
 
       <dl className="mt-7 space-y-6">
         {group.items.map((item) => (
-          <div key={item.term} className="flex gap-3.5">
-            <span
-              aria-hidden="true"
-              className={
-                sealed
-                  ? 'mt-2 size-1.5 shrink-0 rounded-full bg-seal'
-                  : 'mt-2 h-px w-3.5 shrink-0 bg-rule'
-              }
-            />
-            <div>
-              <dt className="font-medium">{item.term}</dt>
-              <dd className="mt-1 text-ink-2">{item.detail}</dd>
-            </div>
+          // A <dl> allows one wrapper around a dt/dd pair and nothing else in it,
+          // so the marker lives inside the <dt> instead of beside the pair.
+          <div key={item.term} className={sealed ? 'relative ps-5' : 'relative ps-7'}>
+            <dt className="font-medium">
+              <span
+                aria-hidden="true"
+                className={
+                  sealed
+                    ? 'absolute start-0 top-2 size-1.5 rounded-full bg-seal'
+                    : 'absolute start-0 top-2 h-px w-3.5 bg-rule'
+                }
+              />
+              {item.term}
+            </dt>
+            <dd className="mt-1 text-ink-2">{item.detail}</dd>
           </div>
         ))}
       </dl>

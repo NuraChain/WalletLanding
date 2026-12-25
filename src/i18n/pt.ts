@@ -120,7 +120,7 @@ export const pt: Content = {
 
   blog: {
     nav: 'Notas',
-    title: 'Notas — Nura Wallet',
+    title: 'Notas sobre autocustódia e carteiras cripto — Nura Wallet',
     description:
       'Explicações curtas e diretas sobre autocustódia, frase de recuperação, assinatura, gás e tokens, de quem desenvolve a Nura Wallet.',
     eyebrow: 'Notas',

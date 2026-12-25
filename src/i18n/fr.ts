@@ -125,7 +125,7 @@ export const fr: Content = {
 
   blog: {
     nav: 'Notes',
-    title: 'Notes — Nura Wallet',
+    title: 'Notes sur l’auto-conservation des cryptos — Nura Wallet',
     description:
       'Explications courtes et claires sur l’auto-conservation, la phrase de récupération, la signature, le gas et les jetons, par ceux qui développent Nura Wallet.',
     eyebrow: 'Notes',

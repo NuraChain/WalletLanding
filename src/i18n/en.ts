@@ -128,7 +128,7 @@ export const en: Content = {
 
   blog: {
     nav: 'Notes',
-    title: 'Notes — Nura Wallet',
+    title: 'Notes on self-custody and crypto wallets — Nura Wallet',
     description:
       'Short, plain explanations of self-custody, recovery phrases, signing, gas and tokens — from the people who build Nura Wallet.',
     eyebrow: 'Notes',

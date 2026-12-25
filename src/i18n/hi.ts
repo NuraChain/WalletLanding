@@ -117,7 +117,7 @@ export const hi: Content = {
 
   blog: {
     nav: 'नोट्स',
-    title: 'नोट्स — Nura Wallet',
+    title: 'सेल्फ-कस्टडी और क्रिप्टो वॉलेट पर नोट्स — Nura Wallet',
     description:
       'सेल्फ-कस्टडी, रिकवरी फ़्रेज़, हस्ताक्षर, गैस और टोकन पर छोटी और सीधी व्याख्याएँ — Nura Wallet बनाने वालों से।',
     eyebrow: 'नोट्स',

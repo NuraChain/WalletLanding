@@ -109,7 +109,7 @@ export const zh: Content = {
 
   blog: {
     nav: '笔记',
-    title: '笔记 — Nura Wallet',
+    title: '自我保管与加密钱包笔记 — Nura Wallet',
     description: '关于自我保管、助记词、签名、Gas 与代币的简短说明，来自 Nura Wallet 的开发者。',
     eyebrow: '笔记',
     headline: '口袋里的这个东西，究竟是怎么运作的。',
